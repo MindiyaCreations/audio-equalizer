@@ -62,30 +62,18 @@ Build an analog equalizer that cleanly divides the audible spectrum into five ba
 
 ![Oscilloscope FFT frequency-response sweep](images/SWEEP1.jpg)
 
-**Automating.** Then I had the idea to automate the whole measurement with a **custom PC sound-card app** I built: it generates sweeps through the PC sound card, records the equalizer output, and plots measured magnitude and phase live against the ideal curves.
-
-![Custom PC sound-card frequency-response measurement dashboard](images/SOFTWARE_DASHBOARD.png)
-
 All five measured bands matched their targets and the combined output was near-flat across the audible range. (Minor artifacts near 20 kHz are the sound card's 44.1 kHz Nyquist limit, not the analog hardware.)
 
 ![Combined measured frequency response — near-flat across the audio band](images/OVERALL.png)
+
+### A side idea: automating the sweep
+
+Separately — more of a spontaneous idea than part of the measurement plan above — I built a **custom PC sound-card app** to automate the whole thing: it generates sweeps through the PC sound card, records the equalizer output, and plots measured magnitude and phase live against the ideal curves.
+
+![Custom PC sound-card frequency-response measurement dashboard](images/SOFTWARE_DASHBOARD.png)
 
 ## What I learned
 
 - **Topology beats tuning.** The crossover dips were a *structural* phase problem; cascading the high-pass stages solved what no amount of gain trimming could.
 - **Design for calibration.** Planning trimpots and stable capacitors in from the start made hitting 1% cutoffs a tuning step, not a redesign.
 - **Cheap instruments, real data.** A PC sound card made a perfectly good automated Bode analyzer.
-
-## Future work
-
-Stereo (dual-channel) version · higher-order Linkwitz–Riley (LR4) crossovers for phase-flat summation · unity-gain input buffer for Band 1 · precision resistors + fine trims · onboard regulated supplies · 96/192 kHz interface to remove Nyquist artifacts.
-
----
-
-### 📎 Assets to add (from Raw Data/Analog_Project)
-- [ ] `frontpage.jpeg` — final product (hero)
-- [ ] `PCB_3D_Main.png`, `PCB_Soldered_Main.png` — PCB renders/boards
-- [ ] `FILTER_WITH_DIPS.png` vs `FILTER_WITH_LR.png` — before/after cascading (great visual)
-- [ ] `OVERALL.png` + per-band `FILTER1–5.png` — measured responses
-- [ ] `SOFTWARE_DASHBOARD.png` — your PC measurement app
-- [ ] System block diagram
