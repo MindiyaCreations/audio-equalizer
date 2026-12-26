@@ -54,11 +54,15 @@ Build an analog equalizer that cleanly divides the audible spectrum into five ba
 |---|---|
 | ![Main PCB 3D render](images/PCB_3D_Main.png) | ![Soldered main PCB](images/PCB_Soldered_Main.png) |
 
-## Verification (three independent methods)
+## Verification
 
-1. **Bench sweep** — signal generator stepped across each band, captured on a digital storage oscilloscope, with LCR-meter verification of every capacitor and trimpot value.
-2. **Oscilloscope FFT** — the scope's built-in frequency-response/FFT feature for faster, repeatable Bode captures.
-3. **Custom PC sound-card Bode app** — I built software that generates sweeps through the PC sound card, records the equalizer output, and plots measured magnitude/phase live against the ideal curves.
+**Tuning.** First I tuned the filter trimpots to their target values using an **LCR meter**, measuring and setting every capacitor and trimpot.
+
+**Verifying.** To confirm the real response, I drove each band with a **signal generator swept across the frequency range** and captured the output using the **oscilloscope's built-in FFT / frequency-response** feature — fast, repeatable Bode plots.
+
+![Oscilloscope FFT frequency-response sweep](images/SWEEP1.jpg)
+
+**Automating.** Then I had the idea to automate the whole measurement with a **custom PC sound-card app** I built: it generates sweeps through the PC sound card, records the equalizer output, and plots measured magnitude and phase live against the ideal curves.
 
 ![Custom PC sound-card frequency-response measurement dashboard](images/SOFTWARE_DASHBOARD.png)
 
