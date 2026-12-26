@@ -70,17 +70,17 @@ Build an analog equalizer that cleanly divides the audible spectrum into five ba
 
 ![Oscilloscope FFT frequency-response sweep](images/SWEEP1.jpg)
 
+Plotting the five signal-generator sweeps together, I then trimmed each channel's gain to compensate for insertion loss through the cascade (the higher bands were initially attenuated):
+
+| Before gain compensation | After gain compensation |
+|---|---|
+| ![Before gain compensation](images/BEFORE_GAIN.png) | ![After gain compensation](images/AFTER_GAIN.png) |
+
 ### A side idea: automating the sweep
 
 Separately — more of a spontaneous idea than part of the measurement plan above — I built a **custom PC sound-card app** to automate the whole thing: it generates sweeps through the PC sound card, records the equalizer output, and plots measured magnitude and phase live against the ideal curves.
 
 ![Custom PC sound-card frequency-response measurement dashboard](images/SOFTWARE_DASHBOARD.png)
-
-With the app I could see all five bands at once and trim each channel's gain to compensate for insertion loss through the cascade (the higher bands were initially attenuated):
-
-| Before gain compensation | After gain compensation |
-|---|---|
-| ![Before gain compensation](images/BEFORE_GAIN.png) | ![After gain compensation](images/AFTER_GAIN.png) |
 
 All five measured bands matched their targets and the combined output was near-flat across the audible range. (Minor artifacts near 20 kHz are the sound card's 44.1 kHz Nyquist limit, not the analog hardware.)
 
