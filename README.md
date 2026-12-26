@@ -48,6 +48,12 @@ Build an analog equalizer that cleanly divides the audible spectrum into five ba
 
 **Signal chain.** Per-band inverting gain stages → combined summing + master gain stage (U8B) → LM386D single-supply Class-AB amp (gain ≈ 50 V/V) → 3.5 mm output.
 
+**Schematic.** The full design captured in Altium Designer — five-band MFB filter bank, per-channel gain stages, combined summing/master stage, and the LM386D output amplifier with its power supply.
+
+![Equalizer schematic — filter bank, channel gain & master stage](hardware/main_schematic.jpeg)
+
+![LM386D output amplifier & power supply schematic](hardware/power_amp_schematic.jpeg)
+
 **Hardware.** Two 2-layer Altium PCBs (main equalizer board + a 6-channel LED display board) in a CAD-designed, 3D-printed PLA enclosure with six front-panel knobs and two 3.5 mm jacks.
 
 | 3D render (main board) | Soldered main board |
@@ -60,11 +66,26 @@ Build an analog equalizer that cleanly divides the audible spectrum into five ba
 
 **Verifying.** To confirm the real response, I drove each band with a **signal generator swept across the frequency range** and captured the output using the **oscilloscope's built-in FFT / frequency-response** feature — fast, repeatable Bode plots.
 
+![Bench test setup — signal generator, dual ±12 V supply and oscilloscope](images/SETUP.png)
+
 ![Oscilloscope FFT frequency-response sweep](images/SWEEP1.jpg)
+
+The individual channel gains were then trimmed to compensate for insertion loss through the cascade (higher bands were initially attenuated):
+
+| Before gain compensation | After gain compensation |
+|---|---|
+| ![Before gain compensation](images/BEFORE_GAIN.png) | ![After gain compensation](images/AFTER_GAIN.png) |
 
 All five measured bands matched their targets and the combined output was near-flat across the audible range. (Minor artifacts near 20 kHz are the sound card's 44.1 kHz Nyquist limit, not the analog hardware.)
 
 ![Combined measured frequency response — near-flat across the audio band](images/OVERALL.png)
+
+**Per-band measured responses** (each band's −3 dB cutoffs within ~1% of target):
+
+| | | |
+|---|---|---|
+| ![Band 1: 20–300 Hz](images/FILTER1.png) | ![Band 2: 300 Hz–1 kHz](images/FILTER2.png) | ![Band 3: 1–4 kHz](images/FILTER3.png) |
+| ![Band 4: 4–10 kHz](images/FILTER4.png) | ![Band 5: 10–20 kHz](images/FILTER5.png) | |
 
 ### A side idea: automating the sweep
 
