@@ -2,9 +2,11 @@
 
 > A fully analog 5-band equalizer built from cascaded active filters — taken from LTspice simulation to breadboard to two custom PCBs in a 3D-printed enclosure, with measured band cutoffs landing within ~1% of target across the full 20 Hz–20 kHz audio range.
 
-**Role:** Filter design, verification & validation, PCB design · **Team:** Signal Seekers (4 members)
-**Module:** EN2091 Laboratory Practice and Projects · **University of Moratuwa** · **Nov 2026**
-**Tech:** Analog active filters (MFB) · NE5532 · LM386D · Altium Designer · LTspice · custom PC measurement software
+![Role](https://img.shields.io/badge/Role-Filter_Design_%7C_Verification_%26_Validation_%7C_PCB_Design-8A2BE2)
+
+![Team](https://img.shields.io/badge/Team-Signal_Seekers_(4)-orange) ![Module](https://img.shields.io/badge/Module-EN2091_Lab_Practice_%26_Projects-lightgrey) ![University](https://img.shields.io/badge/University-Moratuwa-8A1538) ![Date](https://img.shields.io/badge/Nov_2026-informational)
+
+![MFB Active Filters](https://img.shields.io/badge/MFB_Active_Filters-blue) ![NE5532](https://img.shields.io/badge/NE5532-blue) ![LM386D](https://img.shields.io/badge/LM386D-blue) ![Altium Designer](https://img.shields.io/badge/Altium_Designer-blue) ![LTspice](https://img.shields.io/badge/LTspice-blue) ![Python measurement tool](https://img.shields.io/badge/Python_Measurement_Tool-blue?logo=python&logoColor=white)
 
 ![Final assembled Five-Band Analog Audio Equalizer](images/frontpage.jpeg)
 
