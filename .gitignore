@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+
+# LTspice run artifacts
+*.op.raw
+*.raw
+*.log
+
+# Large measurement data / scope dumps (kept out of the repo)
+*.drc
+*.csv

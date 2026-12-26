@@ -1,0 +1,67 @@
+Analog Project: 5-Band Audio Spectrum Analyzer Filter Values
+============================================================
+
+TOPOLOGY & CONNECTIONS:
+-----------------------
+Each of the 5 frequency channels is formed by cascading two active filter stages built around NE5532 Operational Amplifiers. 
+The signal path for each channel is connected as follows:
+
+1. Input Signal -> High-Pass Filter (HPF) Stage -> Low-Pass Filter (LPF) Stage -> Output (to LM3915 LED Driver).
+2. By feeding the signal through an HPF (to cut off low frequencies) and then an LPF (to cut off high frequencies), the circuit creates a Band-Pass Filter (BPF) isolating a specific audio band.
+3. Both stages utilize a Multiple Feedback (MFB) active filter topology.
+4. The HPF stage uses a 3-capacitor, 2-resistor network.
+5. The LPF stage uses a 2-capacitor, 3-resistor network.
+
+
+COMPONENT VALUES & CUTOFF FREQUENCIES:
+--------------------------------------
+
+CH1 Filter (Band: 20 Hz to 300 Hz)
+  - HPF Stage (U17): 
+      Capacitors: 3x 180nF
+      Resistors: 93.1kΩ, 21kΩ
+      Actual Cutoff: 20 Hz
+  - LPF Stage (U20): 
+      Resistors: 2x 69.8kΩ, 1x 280kΩ
+      Capacitors: 12nF, 1.2nF
+      Actual Cutoff: 300 Hz
+
+CH2 Filter (Band: 300 Hz to 1000 Hz)
+  - HPF Stage (U13): 
+      Capacitors: 3x 12nF
+      Resistors: 93.1kΩ, 21kΩ
+      Actual Cutoff: 300 Hz
+  - LPF Stage (U16): 
+      Resistors: 2x 21kΩ, 1x 82.5kΩ
+      Capacitors: 12nF, 1.2nF
+      Actual Cutoff: 1000 Hz
+
+CH3 Filter (Band: 1000 Hz to 4000 Hz)
+  - HPF Stage (U9): 
+      Capacitors: 3x 1.2nF
+      Resistors: 280kΩ, 61.9kΩ
+      Actual Cutoff: 1000 Hz
+  - LPF Stage (U12): 
+      Resistors: 2x 5.23kΩ, 1x 21kΩ
+      Capacitors: 12nF, 1.2nF
+      Actual Cutoff: 4000 Hz
+
+CH4 Filter (Band: 4000 Hz to 10000 Hz)
+  - HPF Stage (U5): 
+      Capacitors: 3x 1.2nF
+      Resistors: 69.8kΩ, 15.8kΩ
+      Actual Cutoff: 4000 Hz
+  - LPF Stage (U8): 
+      Resistors: 2x 1.91kΩ, 1x 93.1kΩ
+      Capacitors: 12nF, 120pF 
+      Actual Cutoff: 10000 Hz
+
+CH5 Filter (Band: 10000 Hz to 20000 Hz)
+  - HPF Stage (U3): 
+      Capacitors: 3x 120pF
+      Resistors: 280kΩ, 61.9kΩ
+      Actual Cutoff: 10000 Hz
+  - LPF Stage (U2): 
+      Resistors: 2x 1.05kΩ, 1x 4.12kΩ
+      Capacitors: 12nF, 1.2nF
+      Actual Cutoff: 20000 Hz

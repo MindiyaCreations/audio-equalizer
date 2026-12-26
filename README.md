@@ -77,3 +77,11 @@ Separately — more of a spontaneous idea than part of the measurement plan abov
 - **Topology beats tuning.** The crossover dips were a *structural* phase problem; cascading the high-pass stages solved what no amount of gain trimming could.
 - **Design for calibration.** Planning trimpots and stable capacitors in from the start made hitting 1% cutoffs a tuning step, not a redesign.
 - **Cheap instruments, real data.** A PC sound card made a perfectly good automated Bode analyzer.
+
+## 📂 Repository contents
+
+- [`hardware/`](hardware) — PCB layout & schematic renders (main equalizer board + LED display board, Altium Designer)
+- [`simulation/`](simulation) — LTspice schematics (`.asc`), op-amp models, the cascaded vs. Linkwitz–Riley crossover experiments, and calculated filter values
+- [`software/pcb-tuner/`](software/pcb-tuner) — the custom PC sound-card Bode measurement app (Python)
+- [`software/calculator/`](software/calculator) — filter component-value / BOM calculator (maps target cutoffs to E-series parts)
+- [`software/analysis/`](software/analysis) — oscilloscope & simulation data plotting / FFT analysis scripts
