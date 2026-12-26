@@ -70,7 +70,13 @@ Build an analog equalizer that cleanly divides the audible spectrum into five ba
 
 ![Oscilloscope FFT frequency-response sweep](images/SWEEP1.jpg)
 
-The individual channel gains were then trimmed to compensate for insertion loss through the cascade (higher bands were initially attenuated):
+### A side idea: automating the sweep
+
+Separately — more of a spontaneous idea than part of the measurement plan above — I built a **custom PC sound-card app** to automate the whole thing: it generates sweeps through the PC sound card, records the equalizer output, and plots measured magnitude and phase live against the ideal curves.
+
+![Custom PC sound-card frequency-response measurement dashboard](images/SOFTWARE_DASHBOARD.png)
+
+With the app I could see all five bands at once and trim each channel's gain to compensate for insertion loss through the cascade (the higher bands were initially attenuated):
 
 | Before gain compensation | After gain compensation |
 |---|---|
@@ -87,12 +93,6 @@ All five measured bands matched their targets and the combined output was near-f
 | ![Band 1: 20–300 Hz](images/FILTER1.png) | ![Band 2: 300 Hz–1 kHz](images/FILTER2.png) | ![Band 3: 1–4 kHz](images/FILTER3.png) |
 | ![Band 4: 4–10 kHz](images/FILTER4.png) | ![Band 5: 10–20 kHz](images/FILTER5.png) | |
 
-### A side idea: automating the sweep
-
-Separately — more of a spontaneous idea than part of the measurement plan above — I built a **custom PC sound-card app** to automate the whole thing: it generates sweeps through the PC sound card, records the equalizer output, and plots measured magnitude and phase live against the ideal curves.
-
-![Custom PC sound-card frequency-response measurement dashboard](images/SOFTWARE_DASHBOARD.png)
-
 ## What I learned
 
 - **Topology beats tuning.** The crossover dips were a *structural* phase problem; cascading the high-pass stages solved what no amount of gain trimming could.
@@ -101,7 +101,7 @@ Separately — more of a spontaneous idea than part of the measurement plan abov
 
 ## 📂 Repository contents
 
-- [`hardware/`](hardware) — PCB layout & schematic renders (main equalizer board + LED display board, Altium Designer)
+- [`hardware/`](hardware) — PCB layout & schematic renders, plus the full **Altium Designer** source ([`hardware/altium/`](hardware/altium): main equalizer board + LED display board projects, schematics, PCB layouts, BOMs and the shared component library) and manufacturing **Gerbers** ([`hardware/gerbers/`](hardware/gerbers))
 - [`simulation/`](simulation) — LTspice schematics (`.asc`), op-amp models, the cascaded vs. Linkwitz–Riley crossover experiments, and calculated filter values
 - [`software/pcb-tuner/`](software/pcb-tuner) — the custom PC sound-card Bode measurement app (Python)
 - [`software/calculator/`](software/calculator) — filter component-value / BOM calculator (maps target cutoffs to E-series parts)
