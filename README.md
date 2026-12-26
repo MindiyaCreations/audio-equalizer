@@ -1,0 +1,85 @@
+# 🎚️ Five-Band Analog Audio Equalizer
+
+> A fully analog 5-band equalizer built from cascaded active filters — taken from LTspice simulation to breadboard to two custom PCBs in a 3D-printed enclosure, with measured band cutoffs landing within ~1% of target across the full 20 Hz–20 kHz audio range.
+
+**Role:** Filter design, verification & validation, PCB design · **Team:** Signal Seekers (4 members)
+**Module:** EN2091 Laboratory Practice and Projects · **University of Moratuwa** · **Nov 2026**
+**Tech:** Analog active filters (MFB) · NE5532 · LM386D · Altium Designer · LTspice · custom PC measurement software
+
+![Final assembled Five-Band Analog Audio Equalizer](images/frontpage.jpeg)
+
+---
+
+## Overview
+
+A desktop analog audio equalizer that splits an incoming signal into **five independently adjustable frequency bands** and recombines them into a tonally shaped output. Each band is a band-pass filter made of cascaded second-order **Multiple-Feedback (MFB)** high-pass and low-pass stages built on **NE5532** op-amps, followed by per-band gain control, a combined summing/master stage, and an **LM386D** Class-AB output amplifier driving a 3.5 mm jack. The whole system runs from ±12 V, lives on two custom Altium PCBs, and is housed in a 3D-printed PLA enclosure (~500 g assembled).
+
+My contribution was the **filter design and its verification/validation, plus the PCB design**.
+
+## The five bands
+
+| Band | Target passband | Measured −3 dB (HP → LP) |
+|---|---|---|
+| 1 (Bass) | 20 – 300 Hz | 21.3 Hz → 304.7 Hz |
+| 2 (Low mid) | 300 Hz – 1 kHz | 306.4 Hz → 993.0 Hz |
+| 3 (Mid) | 1 – 4 kHz | 993.0 Hz → 3995.1 Hz |
+| 4 (Upper mid) | 4 – 10 kHz | 3916.9 Hz → 10060.1 Hz |
+| 5 (Treble) | 10 – 20 kHz | 9952.4 Hz → 19986.1 Hz |
+
+Every measured cutoff sits within ~1% of its target.
+
+## The problem
+
+Build an analog equalizer that cleanly divides the audible spectrum into five bands with **accurate, independent band edges**, recombines them **without crossover dips**, and does it in real hardware — not just simulation — using active-filter theory from the course.
+
+## Approach & design
+
+**MFB filter bank.** Each band pairs a second-order MFB high-pass (sets the lower cutoff) with a second-order MFB low-pass (sets the upper cutoff), using one dual NE5532 per band. I derived the component values from the standard MFB design equations for a Butterworth response (Q ≈ 0.707).
+
+**Cascaded crossover — the key design decision.** Initial simulations of independent parallel bands showed clear **amplitude dips at the crossover frequencies** from phase interaction between adjacent bands. I restructured the bank so each band's high-pass output *also feeds the next band's high-pass input* (a cascade, taps B1–B4). This aligned adjacent-band summation and produced a smooth, near-flat combined response — a problem that pure gain adjustment could not have fixed.
+
+| Before: parallel bands (crossover dips) | After: cascaded topology (flat) |
+|---|---|
+| ![Response with crossover dips](images/FILTER_WITH_DIPS.png) | ![Flat response after cascading](images/FILTER_WITH_LR.png) |
+
+**Calibratable by design.** Because real capacitors have tolerance, I used **Bourns TC33X-2 SMD trimpots** in the filter resistor positions and **C0G/NP0 capacitors** for stability, so each band could be tuned after assembly to hit its target.
+
+**Signal chain.** Per-band inverting gain stages → combined summing + master gain stage (U8B) → LM386D single-supply Class-AB amp (gain ≈ 50 V/V) → 3.5 mm output.
+
+**Hardware.** Two 2-layer Altium PCBs (main equalizer board + a 6-channel LED display board) in a CAD-designed, 3D-printed PLA enclosure with six front-panel knobs and two 3.5 mm jacks.
+
+| 3D render (main board) | Soldered main board |
+|---|---|
+| ![Main PCB 3D render](images/PCB_3D_Main.png) | ![Soldered main PCB](images/PCB_Soldered_Main.png) |
+
+## Verification (three independent methods)
+
+1. **Bench sweep** — signal generator stepped across each band, captured on a digital storage oscilloscope, with LCR-meter verification of every capacitor and trimpot value.
+2. **Oscilloscope FFT** — the scope's built-in frequency-response/FFT feature for faster, repeatable Bode captures.
+3. **Custom PC sound-card Bode app** — I built software that generates sweeps through the PC sound card, records the equalizer output, and plots measured magnitude/phase live against the ideal curves.
+
+![Custom PC sound-card frequency-response measurement dashboard](images/SOFTWARE_DASHBOARD.png)
+
+All five measured bands matched their targets and the combined output was near-flat across the audible range. (Minor artifacts near 20 kHz are the sound card's 44.1 kHz Nyquist limit, not the analog hardware.)
+
+![Combined measured frequency response — near-flat across the audio band](images/OVERALL.png)
+
+## What I learned
+
+- **Topology beats tuning.** The crossover dips were a *structural* phase problem; cascading the high-pass stages solved what no amount of gain trimming could.
+- **Design for calibration.** Planning trimpots and stable capacitors in from the start made hitting 1% cutoffs a tuning step, not a redesign.
+- **Cheap instruments, real data.** A PC sound card made a perfectly good automated Bode analyzer.
+
+## Future work
+
+Stereo (dual-channel) version · higher-order Linkwitz–Riley (LR4) crossovers for phase-flat summation · unity-gain input buffer for Band 1 · precision resistors + fine trims · onboard regulated supplies · 96/192 kHz interface to remove Nyquist artifacts.
+
+---
+
+### 📎 Assets to add (from Raw Data/Analog_Project)
+- [ ] `frontpage.jpeg` — final product (hero)
+- [ ] `PCB_3D_Main.png`, `PCB_Soldered_Main.png` — PCB renders/boards
+- [ ] `FILTER_WITH_DIPS.png` vs `FILTER_WITH_LR.png` — before/after cascading (great visual)
+- [ ] `OVERALL.png` + per-band `FILTER1–5.png` — measured responses
+- [ ] `SOFTWARE_DASHBOARD.png` — your PC measurement app
+- [ ] System block diagram
